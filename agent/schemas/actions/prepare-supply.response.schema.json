@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrepareSupplyResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ok", "requestId", "action", "status", "guardrailChecks", "approval", "txIntent"],
+  "properties": {
+    "ok": { "type": "boolean", "const": true },
+    "requestId": { "type": "string", "minLength": 8 },
+    "action": { "type": "string", "const": "prepare_supply" },
+    "status": { "type": "string", "enum": ["prepared"] },
+    "guardrailChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "passed"],
+        "properties": {
+          "name": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "message": { "type": "string" },
+          "limit": {},
+          "observed": {}
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "mode", "reason"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "mode": { "type": "string" },
+        "reason": { "type": "string" },
+        "approvalId": { "type": "string" },
+        "expiresAt": { "type": "string" }
+      }
+    },
+    "txIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chainId", "to", "data", "value", "executionMode", "method", "args"],
+      "properties": {
+        "chainId": { "type": "integer", "minimum": 1 },
+        "to": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+        "data": { "type": "string", "pattern": "^0x[a-fA-F0-9]*$" },
+        "value": { "type": "string", "pattern": "^[0-9]+$" },
+        "executionMode": { "type": "string", "enum": ["prepare-only"] },
+        "method": { "type": "string", "const": "supply" },
+        "args": { "type": "array", "items": {} },
+        "simulationStatus": { "type": "string", "enum": ["not-run", "skipped"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logged"],
+      "properties": {
+        "logged": { "type": "boolean" },
+        "logPath": { "type": "string" }
+      }
+    }
+  }
+}

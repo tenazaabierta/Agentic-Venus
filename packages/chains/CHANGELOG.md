@@ -1,0 +1,145 @@
+# @venusprotocol/chains
+
+## 0.20.0
+
+### Minor Changes
+
+- c42dee1: add PT-clisBNBx-25JUN2026 token record
+
+## 0.19.1
+
+### Patch Changes
+
+- b0ac390: do not block build pipeline when vToken is missing
+
+## 0.19.0
+
+### Minor Changes
+
+- 3f5c86c: remove temporary fix for the updated VenusLens contract address
+
+## 0.18.0
+
+### Minor Changes
+
+- 9710833: add temporary fix to handle VenusLens address change after Fermi upgrade
+
+## 0.17.0
+
+### Minor Changes
+
+- d33118e: add U token record
+
+## 0.16.0
+
+### Minor Changes
+
+- fd57b15: tailwind css upgrade to v4
+
+## 0.15.0
+
+### Minor Changes
+
+- 0c85f14: add auto-reload when passing hardforks (updated)
+
+## 0.14.0
+
+### Minor Changes
+
+- ea8c0df: add auto-reload ui support for new hardforks config
+
+## 0.13.1
+
+### Patch Changes
+
+- 4ec9c9a: convert timestamps to ISO format
+
+## 0.13.0
+
+### Minor Changes
+
+- 525eb14: support dynamic block times and fermi hardfork/fourier upgrade
+
+## 0.12.0
+
+### Minor Changes
+
+- 773edf6: handle Fourier hardfork on opBNB testnet
+
+## 0.11.0
+
+### Minor Changes
+
+- dc04c9f: list vTokens in chains package
+
+## 0.10.0
+
+### Minor Changes
+
+- b685500: Restore PT-USDe-30OCT2025
+
+## 0.9.0
+
+### Minor Changes
+
+- bd9590d: publish chains package
+
+## 0.8.0
+
+### Minor Changes
+
+- 574e424: updated page architecture
+
+## 0.7.0
+
+### Minor Changes
+
+- 1a9a121: remove Berachain-related code
+
+## 0.6.0
+
+### Minor Changes
+
+- c3433cb: consolidate pool and market pages
+
+## 0.5.1
+
+### Patch Changes
+
+- 0a11f7f: remove code related to Maxwell Hardfork
+
+## 0.5.0
+
+### Minor Changes
+
+- 2cd83aa: add support for Maxwell Fork of the BNB Chain
+
+## 0.4.0
+
+### Minor Changes
+
+- 7ef8def: add metadata for Berachain Mainnet and Bepolia
+
+## 0.3.0
+
+### Minor Changes
+
+- 3b969c8: fix timestamp of Lorentz upgrade
+
+## 0.2.0
+
+### Minor Changes
+
+- c3a7872: add support for automatic chain upgrades
+
+## 0.1.1
+
+### Patch Changes
+
+- b753dcc: update zkSync name to ZKsync
+
+## 0.1.0
+
+### Minor Changes
+
+- 68311e8: add Unichain promotional material

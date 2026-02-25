@@ -1,0 +1,74 @@
+{
+  "manifestVersion": "v1",
+  "version": "1.0.0",
+  "templateMode": true,
+  "protocol": {
+    "name": "Client Protocol (Template Placeholder)",
+    "slug": "client-protocol",
+    "chains": ["evm"],
+    "sourceTemplate": "protofire-agent-ready-infrastructure"
+  },
+  "entrypoints": {
+    "manifest": "/agent/manifest",
+    "capabilities": "/agent/capabilities",
+    "readsBase": "/agent/reads",
+    "actionsBase": "/agent/actions",
+    "mcp": {
+      "transport": "stdio",
+      "command": "yarn workspace @venusprotocol/agent-gateway mcp"
+    }
+  },
+  "artifacts": {
+    "capabilitiesCatalog": "agent/capabilities.json",
+    "schemasDir": "agent/schemas",
+    "openApiSpec": "openapi.yaml",
+    "agentReadme": "agent/README.md",
+    "implementationGuide": "IMPLEMENTATION_GUIDE.md",
+    "securityGuide": "SECURITY.md",
+    "clientAdaptationChecklist": "CLIENT_ADAPTATION_CHECKLIST.md"
+  },
+  "api": {
+    "httpVersion": "v1",
+    "defaultContentType": "application/json",
+    "errorSchema": "agent/schemas/common/error-response.schema.json"
+  },
+  "signing": {
+    "defaultMode": "human-controlled",
+    "delegatedSigning": {
+      "enabledByDefault": false,
+      "notes": "Optional and must be explicitly configured with strict caps."
+    }
+  },
+  "guardrails": {
+    "writeActionsRequire": [
+      "schema validation",
+      "rate limits",
+      "session ID",
+      "allowlisted contract",
+      "allowlisted RPC URL prefix",
+      "max notional cap",
+      "max gas cap",
+      "optional slippage cap",
+      "human approval/signing"
+    ],
+    "auditLogging": {
+      "enabled": true,
+      "format": "JSONL",
+      "fields": [
+        "time",
+        "requestId",
+        "capabilityName",
+        "capabilityKind",
+        "validationOutcome",
+        "guardrailChecks",
+        "clientIp",
+        "inputSummary"
+      ]
+    }
+  },
+  "discovery": {
+    "stableCapabilityCatalogVersion": "1.0.0",
+    "namingPolicy": "snake_case",
+    "schemaVersioning": "file-versioned + manifest version"
+  }
+}

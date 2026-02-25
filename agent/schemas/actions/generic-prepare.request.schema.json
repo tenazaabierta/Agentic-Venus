@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GenericPrepareWriteRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sessionId",
+    "chainId",
+    "accountAddress",
+    "targetContract",
+    "amount",
+    "estimatedNotionalUsd",
+    "gasLimit",
+    "rpcUrl"
+  ],
+  "properties": {
+    "sessionId": { "type": "string", "minLength": 6, "maxLength": 128 },
+    "chainId": { "type": "integer", "minimum": 1 },
+    "accountAddress": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "targetContract": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "underlyingTokenAddress": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "amount": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$" },
+    "estimatedNotionalUsd": { "type": "number", "minimum": 0 },
+    "gasLimit": { "type": "integer", "minimum": 21000 },
+    "maxSlippageBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "rpcUrl": { "type": "string", "pattern": "^https?://" },
+    "simulateOnly": { "type": "boolean" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

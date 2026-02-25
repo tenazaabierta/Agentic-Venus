@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GetAgentPolicyResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ok", "requestId", "read", "data"],
+  "properties": {
+    "ok": { "type": "boolean", "const": true },
+    "requestId": { "type": "string", "minLength": 8 },
+    "read": { "type": "string", "const": "get_agent_policy" },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signing",
+        "limits",
+        "session",
+        "allowlists",
+        "rateLimits",
+        "upstream"
+      ],
+      "properties": {
+        "signing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["defaultMode", "delegatedSigningEnabled"],
+          "properties": {
+            "defaultMode": { "type": "string" },
+            "delegatedSigningEnabled": { "type": "boolean" }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxNotionalUsd",
+            "maxGasLimit",
+            "maxSlippageBps",
+            "maxSessionNotionalUsd"
+          ],
+          "properties": {
+            "maxNotionalUsd": { "type": "number", "minimum": 0 },
+            "maxGasLimit": { "type": "integer", "minimum": 21000 },
+            "maxSlippageBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "maxSessionNotionalUsd": { "type": "number", "minimum": 0 }
+          }
+        },
+        "session": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ttlSeconds", "requireSessionId"],
+          "properties": {
+            "ttlSeconds": { "type": "integer", "minimum": 1 },
+            "requireSessionId": { "type": "boolean" }
+          }
+        },
+        "allowlists": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["contracts", "rpcUrlPrefixes", "restReadPaths"],
+          "properties": {
+            "contracts": { "type": "array", "items": { "type": "string" } },
+            "rpcUrlPrefixes": { "type": "array", "items": { "type": "string" } },
+            "restReadPaths": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "rateLimits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["readsPerMinute", "writesPerMinute"],
+          "properties": {
+            "readsPerMinute": { "type": "integer", "minimum": 1 },
+            "writesPerMinute": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "upstream": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["apiBaseUrl"],
+          "properties": {
+            "apiBaseUrl": { "type": "string", "pattern": "^https?://" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+export type ColumnKey =
+  | 'asset'
+  | 'supplyApy'
+  | 'labeledSupplyApy'
+  | 'borrowApy'
+  | 'labeledBorrowApy'
+  | 'pool'
+  | 'collateral'
+  | 'userSupplyBalance'
+  | 'userBorrowBalance'
+  | 'borrowBalance'
+  | 'supplyBalance'
+  | 'liquidity'
+  | 'userBorrowLimitSharePercentage'
+  | 'userWalletBalance';

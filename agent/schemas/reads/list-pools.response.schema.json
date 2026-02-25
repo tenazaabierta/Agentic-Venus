@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ListPoolsResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ok", "requestId", "read", "source", "data"],
+  "properties": {
+    "ok": { "type": "boolean", "const": true },
+    "requestId": { "type": "string", "minLength": 8 },
+    "read": { "type": "string", "const": "list_pools" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "endpoint"],
+      "properties": {
+        "type": { "type": "string", "enum": ["rest-proxy"] },
+        "endpoint": { "type": "string", "const": "/pools" },
+        "upstreamStatus": { "type": "integer", "minimum": 100, "maximum": 599 }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fetchedAt", "payload"],
+      "properties": {
+        "fetchedAt": { "type": "string" },
+        "payload": {}
+      }
+    }
+  }
+}
