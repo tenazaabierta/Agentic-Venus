@@ -1,0 +1,185 @@
+openapi: 3.1.0
+info:
+  title: Protofire Agent-Ready Gateway API
+  version: 1.0.0
+  description: |
+    Agent-facing interface layer for protocol discovery, reads, and safe write preparation.
+    Default write mode is prepare-only with human signing required.
+servers:
+  - url: http://127.0.0.1:4318
+    description: Local agent gateway
+tags:
+  - name: agent
+  - name: reads
+  - name: actions
+paths:
+  /agent/manifest:
+    get:
+      tags: [agent]
+      summary: Get agent manifest
+      responses:
+        '200':
+          description: Manifest response
+          content:
+            application/json:
+              schema:
+                type: object
+  /agent/capabilities:
+    get:
+      tags: [agent]
+      summary: Get capability catalog
+      responses:
+        '200':
+          description: Capability catalog
+          content:
+            application/json:
+              schema:
+                type: object
+  /agent/reads/health_check:
+    get:
+      tags: [reads]
+      summary: Gateway health status
+      responses:
+        '200':
+          description: Health response
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/reads/health.response.schema.json'
+        '4XX':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+  /agent/reads/get_agent_policy:
+    get:
+      tags: [reads]
+      summary: Active guardrails and policy
+      responses:
+        '200':
+          description: Policy response
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/reads/get-agent-policy.response.schema.json'
+  /agent/reads/list_pools:
+    get:
+      tags: [reads]
+      summary: Read pools from allowlisted upstream /pools endpoint
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+        - in: query
+          name: chainId
+          schema:
+            type: integer
+            minimum: 1
+        - in: query
+          name: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Pools payload proxy response
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/reads/list-pools.response.schema.json'
+        '400':
+          description: Invalid query
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+        '403':
+          description: Disallowed upstream path or guardrail failure
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+        '502':
+          description: Upstream error
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+  /agent/actions/prepare_supply:
+    post:
+      tags: [actions]
+      summary: Prepare supply transaction intent (prepare-only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './agent/schemas/actions/prepare-supply.request.schema.json'
+      responses:
+        '200':
+          description: Prepared supply transaction intent
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/actions/prepare-supply.response.schema.json'
+        '400':
+          description: Schema validation error
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+        '403':
+          description: Guardrail rejection
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+  /agent/actions/prepare_repay:
+    post:
+      tags: [actions]
+      summary: Prepare repay transaction intent (prepare-only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './agent/schemas/actions/prepare-repay.request.schema.json'
+      responses:
+        '200':
+          description: Prepared repay transaction intent
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/actions/prepare-repay.response.schema.json'
+        '400':
+          description: Schema validation error
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+        '403':
+          description: Guardrail rejection
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: './agent/schemas/common/error-response.schema.json'

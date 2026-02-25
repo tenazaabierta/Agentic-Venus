@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HealthCheckResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "requestId",
+    "read",
+    "data"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "const": true
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 8
+    },
+    "read": {
+      "type": "string",
+      "const": "health_check"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "service",
+        "version",
+        "time",
+        "templateMode",
+        "manifestLoaded",
+        "capabilitiesLoaded"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok"]
+        },
+        "service": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        },
+        "templateMode": {
+          "type": "boolean"
+        },
+        "manifestLoaded": {
+          "type": "boolean"
+        },
+        "capabilitiesLoaded": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

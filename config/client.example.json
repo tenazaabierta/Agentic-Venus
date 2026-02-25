@@ -1,0 +1,35 @@
+{
+  "protocol": {
+    "name": "Client Protocol",
+    "slug": "client-protocol",
+    "chains": ["evm"]
+  },
+  "branding": {
+    "displayName": "Client Protocol",
+    "primaryDomain": "app.client-protocol.example",
+    "assetsPrefix": "/branding/client-protocol"
+  },
+  "agent": {
+    "apiBaseUrl": "https://api.example.invalid",
+    "readsPerMinute": 120,
+    "writesPerMinute": 20,
+    "maxNotionalUsd": 5000,
+    "maxGasLimit": 1500000,
+    "maxSlippageBps": 300,
+    "maxSessionNotionalUsd": 10000,
+    "sessionTtlSeconds": 900,
+    "allowlistContracts": [
+      "0x0000000000000000000000000000000000000000"
+    ],
+    "allowlistRpcUrlPrefixes": [
+      "https://"
+    ],
+    "allowlistRestReadPaths": [
+      "/pools"
+    ]
+  },
+  "notes": [
+    "Replace placeholders before production use.",
+    "Agent gateway will read config/client.json first, then fall back to this file."
+  ]
+}

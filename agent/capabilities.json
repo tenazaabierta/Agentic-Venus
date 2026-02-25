@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "catalogVersion": "v1",
+  "templateMode": true,
+  "protocol": {
+    "name": "Client Protocol (Template Placeholder)",
+    "slug": "client-protocol",
+    "sourceRepository": "venus-protocol-interface-main",
+    "notes": "Replace with target-client protocol metadata during template bootstrap."
+  },
+  "capabilities": [
+    {
+      "name": "health_check",
+      "kind": "read",
+      "status": "implemented",
+      "version": "v1",
+      "description": "Service health and manifest/config load status for agent orchestration.",
+      "http": {
+        "method": "GET",
+        "path": "/agent/reads/health_check"
+      },
+      "mcp": {
+        "toolName": "health_check"
+      },
+      "inputSchema": "agent/schemas/reads/health.request.schema.json",
+      "outputSchema": "agent/schemas/reads/health.response.schema.json",
+      "permissions": [
+        "public"
+      ],
+      "networks": [
+        "agnostic"
+      ],
+      "guardrails": {
+        "rateLimitBucket": "reads",
+        "rateLimitRpm": 120
+      }
+    },
+    {
+      "name": "get_agent_policy",
+      "kind": "read",
+      "status": "implemented",
+      "version": "v1",
+      "description": "Returns active guardrails, signing mode, allowlists, and policy metadata.",
+      "http": {
+        "method": "GET",
+        "path": "/agent/reads/get_agent_policy"
+      },
+      "mcp": {
+        "toolName": "get_agent_policy"
+      },
+      "inputSchema": "agent/schemas/reads/get-agent-policy.request.schema.json",
+      "outputSchema": "agent/schemas/reads/get-agent-policy.response.schema.json",
+      "permissions": [
+        "public"
+      ],
+      "networks": [
+        "agnostic"
+      ],
+      "guardrails": {
+        "rateLimitBucket": "reads",
+        "rateLimitRpm": 120
+      }
+    },
+    {
+      "name": "list_pools",
+      "kind": "read",
+      "status": "implemented",
+      "version": "v1",
+      "description": "Proxy read for pool data from the protocol REST API using an allowlisted upstream path.",
+      "http": {
+        "method": "GET",
+        "path": "/agent/reads/list_pools"
+      },
+      "mcp": {
+        "toolName": "list_pools"
+      },
+      "inputSchema": "agent/schemas/reads/list-pools.request.schema.json",
+      "outputSchema": "agent/schemas/reads/list-pools.response.schema.json",
+      "permissions": [
+        "agent:read"
+      ],
+      "networks": [
+        "mainnet",
+        "testnet",
+        "mainnet-preview"
+      ],
+      "guardrails": {
+        "rateLimitBucket": "reads",
+        "rateLimitRpm": 60,
+        "upstreamPathAllowlist": [
+          "/pools"
+        ]
+      }
+    },
+    {
+      "name": "prepare_supply",
+      "kind": "write",
+      "status": "implemented",
+      "version": "v1",
+      "description": "Prepare a supply transaction intent with policy enforcement; default is prepare-only (human signs).",
+      "http": {
+        "method": "POST",
+        "path": "/agent/actions/prepare_supply"
+      },
+      "mcp": {
+        "toolName": "prepare_supply"
+      },
+      "inputSchema": "agent/schemas/actions/prepare-supply.request.schema.json",
+      "outputSchema": "agent/schemas/actions/prepare-supply.response.schema.json",
+      "permissions": [
+        "agent:write:prepare"
+      ],
+      "networks": [
+        "evm"
+      ],
+      "signingModel": {
+        "default": "human-controlled",
+        "delegatedSigning": "disabled-by-default"
+      },
+      "guardrails": {
+        "rateLimitBucket": "writes",
+        "rateLimitRpm": 20,
+        "requiresSession": true,
+        "requiresAllowlistedContract": true,
+        "enforceMaxNotionalUsd": true,
+        "enforceMaxGasLimit": true,
+        "enforceMaxSlippageBps": true,
+        "enforceSessionSpendCap": true,
+        "approvalRequired": true
+      }
+    },
+    {
+      "name": "prepare_repay",
+      "kind": "write",
+      "status": "implemented",
+      "version": "v1",
+      "description": "Prepare a repay transaction intent with policy enforcement; default is prepare-only (human signs).",
+      "http": {
+        "method": "POST",
+        "path": "/agent/actions/prepare_repay"
+      },
+      "mcp": {
+        "toolName": "prepare_repay"
+      },
+      "inputSchema": "agent/schemas/actions/prepare-repay.request.schema.json",
+      "outputSchema": "agent/schemas/actions/prepare-repay.response.schema.json",
+      "permissions": [
+        "agent:write:prepare"
+      ],
+      "networks": [
+        "evm"
+      ],
+      "signingModel": {
+        "default": "human-controlled",
+        "delegatedSigning": "disabled-by-default"
+      },
+      "guardrails": {
+        "rateLimitBucket": "writes",
+        "rateLimitRpm": 20,
+        "requiresSession": true,
+        "requiresAllowlistedContract": true,
+        "enforceMaxNotionalUsd": true,
+        "enforceMaxGasLimit": true,
+        "enforceMaxSlippageBps": true,
+        "enforceSessionSpendCap": true,
+        "approvalRequired": true
+      }
+    },
+    {
+      "name": "prepare_borrow",
+      "kind": "write",
+      "status": "planned",
+      "version": "v1",
+      "description": "Planned adapter for borrow transaction preparation.",
+      "http": {
+        "method": "POST",
+        "path": "/agent/actions/prepare_borrow"
+      },
+      "mcp": {
+        "toolName": "prepare_borrow"
+      },
+      "inputSchema": "agent/schemas/actions/generic-prepare.request.schema.json",
+      "outputSchema": "agent/schemas/actions/generic-prepare.response.schema.json",
+      "permissions": [
+        "agent:write:prepare"
+      ],
+      "networks": [
+        "evm"
+      ],
+      "guardrails": {
+        "rateLimitBucket": "writes",
+        "rateLimitRpm": 20,
+        "requiresAllowlistedContract": true,
+        "approvalRequired": true
+      }
+    },
+    {
+      "name": "prepare_withdraw",
+      "kind": "write",
+      "status": "planned",
+      "version": "v1",
+      "description": "Planned adapter for withdraw transaction preparation.",
+      "http": {
+        "method": "POST",
+        "path": "/agent/actions/prepare_withdraw"
+      },
+      "mcp": {
+        "toolName": "prepare_withdraw"
+      },
+      "inputSchema": "agent/schemas/actions/generic-prepare.request.schema.json",
+      "outputSchema": "agent/schemas/actions/generic-prepare.response.schema.json",
+      "permissions": [
+        "agent:write:prepare"
+      ],
+      "networks": [
+        "evm"
+      ],
+      "guardrails": {
+        "rateLimitBucket": "writes",
+        "rateLimitRpm": 20,
+        "requiresAllowlistedContract": true,
+        "approvalRequired": true
+      }
+    },
+    {
+      "name": "get_governance_proposals",
+      "kind": "read",
+      "status": "planned",
+      "version": "v1",
+      "description": "Planned governance read wrapper over existing Venus API/subgraph sources.",
+      "http": {
+        "method": "GET",
+        "path": "/agent/reads/get_governance_proposals"
+      },
+      "mcp": {
+        "toolName": "get_governance_proposals"
+      },
+      "inputSchema": "agent/schemas/reads/list-pools.request.schema.json",
+      "outputSchema": "agent/schemas/reads/list-pools.response.schema.json",
+      "permissions": [
+        "agent:read"
+      ],
+      "networks": [
+        "evm"
+      ],
+      "guardrails": {
+        "rateLimitBucket": "reads",
+        "rateLimitRpm": 60
+      }
+    }
+  ]
+}

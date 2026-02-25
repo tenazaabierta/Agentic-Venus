@@ -1,0 +1,14 @@
+{
+  "name": "@venusprotocol/agent-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "mcp": "node src/mcp-server.mjs",
+    "test": "node src/test-runner.mjs",
+    "lint": "biome check src test --diagnostic-level=error",
+    "tsc": "tsc --noEmit -p tsconfig.json",
+    "build": "node src/build-check.mjs"
+  }
+}
